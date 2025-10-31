@@ -85,13 +85,16 @@ export default function Home() {
       </header>
 
       {/* Main Content */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 h-[calc(100vh-180px)]">
-          {/* Left Column - 60% */}
-          <div className="lg:col-span-3 flex flex-col gap-6">
-            {/* API Key Input */}
-            <ApiKeyInput />
+      <main className="max-w-full px-4 sm:px-6 lg:px-8 py-8">
+        {/* API Key Input - Full Width */}
+        <div className="mb-6">
+          <ApiKeyInput />
+        </div>
 
+        {/* 50/50 Split Layout */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 h-[calc(100vh-220px)]">
+          {/* Left Column - 50% - Email entrée + réponse */}
+          <div className="flex flex-col gap-6">
             {/* Email Viewer */}
             <div className="flex-1 overflow-hidden">
               <EmailViewer email={email} />
@@ -111,8 +114,8 @@ export default function Home() {
             <GuardrailNotice />
           </div>
 
-          {/* Right Column - 40% */}
-          <div className="lg:col-span-2 flex flex-col">
+          {/* Right Column - 50% - Réponse IA */}
+          <div className="flex flex-col">
             <AiResponsePanel />
           </div>
         </div>

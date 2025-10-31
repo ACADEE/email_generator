@@ -2,9 +2,10 @@
 
 import { useState } from 'react';
 import { useAppStore } from '@/store/useAppStore';
+import RichTextEditor from './RichTextEditor';
 
 export default function AiResponsePanel() {
-  const { aiResponse, status, stats } = useAppStore();
+  const { aiResponse, setAiResponse, status, stats } = useAppStore();
   const [showSource, setShowSource] = useState(false);
   const [copied, setCopied] = useState(false);
 
@@ -24,6 +25,10 @@ export default function AiResponsePanel() {
     a.download = `reponse-${Date.now()}.txt`;
     a.click();
     URL.revokeObjectURL(url);
+  };
+
+  const handleEditorChange = (content: string) => {
+    setAiResponse(content);
   };
 
   return (
@@ -73,14 +78,27 @@ export default function AiResponsePanel() {
           </div>
         )}
 
-        {(aiResponse || isGenerating) && (
+        {isGenerating && (
           <div className="prose max-w-none">
             <pre className="whitespace-pre-wrap font-sans text-gray-900 text-sm leading-relaxed">
               {aiResponse}
-              {isGenerating && (
-                <span className="inline-block w-2 h-4 ml-1 bg-primary animate-pulse" />
-              )}
+              <span className="inline-block w-2 h-4 ml-1 bg-primary animate-pulse" />
             </pre>
+          </div>
+        )}
+
+        {aiResponse && !isGenerating && (
+          <div>
+            <div className="mb-4">
+              <label className="block text-sm font-medium text-gray-700 mb-2">
+                Éditeur WYSIWYG - Vous pouvez modifier et formater le texte
+              </label>
+              <RichTextEditor
+                content={aiResponse}
+                onChange={handleEditorChange}
+                placeholder="Le texte généré par l'IA apparaîtra ici et vous pourrez le modifier..."
+              />
+            </div>
           </div>
         )}
       </div>

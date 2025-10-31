@@ -5,7 +5,7 @@ import { generateReply } from '@/lib/openai';
 
 export default function GenerateButton() {
   const {
-    email,
+    emailText,
     intent,
     openaiApiKey,
     status,
@@ -17,7 +17,7 @@ export default function GenerateButton() {
     reset,
   } = useAppStore();
 
-  const isDisabled = !email || !intent.trim() || !openaiApiKey || status === 'generating';
+  const isDisabled = !emailText.trim() || !intent.trim() || !openaiApiKey || status === 'generating';
 
   const handleGenerate = async () => {
     if (isDisabled) return;
@@ -27,7 +27,7 @@ export default function GenerateButton() {
       setStatus('generating');
 
       await generateReply(
-        email!,
+        emailText,
         intent,
         openaiApiKey,
         (chunk) => {

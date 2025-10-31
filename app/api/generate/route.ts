@@ -5,7 +5,7 @@ export const runtime = 'edge';
 
 export async function POST(req: NextRequest) {
   try {
-    const { email, intent, apiKey } = await req.json();
+    const { emailText, intent, apiKey } = await req.json();
 
     if (!apiKey) {
       return new Response(
@@ -14,16 +14,16 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    if (!email || !intent) {
+    if (!emailText || !intent) {
       return new Response(
-        JSON.stringify({ error: 'Email and intent are required' }),
+        JSON.stringify({ error: 'Email text and intent are required' }),
         { status: 400, headers: { 'Content-Type': 'application/json' } }
       );
     }
 
     const messages = [
       { role: 'system', content: SYSTEM_PROMPT },
-      { role: 'user', content: buildUserContent(email, intent) },
+      { role: 'user', content: buildUserContent(emailText, intent) },
     ];
 
     const response = await fetch('https://api.openai.com/v1/chat/completions', {

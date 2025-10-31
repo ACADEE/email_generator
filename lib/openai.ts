@@ -1,7 +1,5 @@
-import { Email } from '@/types';
-
 export const generateReply = async (
-  email: Email,
+  emailText: string,
   intent: string,
   apiKey: string,
   onChunk: (chunk: string) => void,
@@ -14,7 +12,7 @@ export const generateReply = async (
     headers: {
       'Content-Type': 'application/json',
     },
-    body: JSON.stringify({ email, intent, apiKey }),
+    body: JSON.stringify({ emailText, intent, apiKey }),
   });
 
   if (!response.ok) {

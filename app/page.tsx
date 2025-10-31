@@ -1,8 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
-import { useAppStore } from '@/store/useAppStore';
-import EmailViewer from '@/components/EmailViewer';
+import EmailInput from '@/components/EmailInput';
 import IntentInput from '@/components/IntentInput';
 import GenerateButton from '@/components/GenerateButton';
 import AiResponsePanel from '@/components/AiResponsePanel';
@@ -10,51 +8,7 @@ import ErrorToast from '@/components/ErrorToast';
 import GuardrailNotice from '@/components/GuardrailNotice';
 import ApiKeyInput from '@/components/ApiKeyInput';
 
-// Exemple d'email pour la démo
-const SAMPLE_EMAIL = {
-  id: '1',
-  subject: 'Demande de renseignements sur votre offre de services',
-  from: {
-    name: 'Marie Dubois',
-    email: 'marie.dubois@example.com',
-  },
-  receivedAt: new Date().toISOString(),
-  bodyText: `Bonjour,
-
-Je me permets de vous contacter suite à ma visite de votre site web. Je suis très intéressée par vos services de consulting en transformation digitale.
-
-Pourriez-vous m'envoyer plus d'informations sur :
-- Les différentes formules proposées
-- Les tarifs applicables
-- Les délais de mise en œuvre
-
-Je souhaiterais également savoir s'il serait possible d'organiser une réunion de présentation au cours des deux prochaines semaines.
-
-Je reste à votre disposition pour tout complément d'information.
-
-Cordialement,
-Marie Dubois
-Directrice des Opérations
-TechCorp Industries`,
-};
-
 export default function Home() {
-  const { email, setEmail } = useAppStore();
-
-  useEffect(() => {
-    // Charger l'email d'exemple au démarrage
-    if (!email) {
-      setEmail(SAMPLE_EMAIL);
-    }
-  }, [email, setEmail]);
-
-  if (!email) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
-      </div>
-    );
-  }
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100">
@@ -92,9 +46,9 @@ export default function Home() {
             {/* API Key Input */}
             <ApiKeyInput />
 
-            {/* Email Viewer */}
+            {/* Email Input */}
             <div className="flex-1 overflow-hidden">
-              <EmailViewer email={email} />
+              <EmailInput />
             </div>
 
             {/* Intent Input */}

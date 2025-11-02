@@ -6,6 +6,7 @@ import { generateReply } from '@/lib/openai';
 export default function GenerateButton() {
   const {
     email,
+    emailContent,
     intent,
     openaiApiKey,
     status,
@@ -17,7 +18,9 @@ export default function GenerateButton() {
     reset,
   } = useAppStore();
 
-  const isDisabled = !email || !intent.trim() || !openaiApiKey || status === 'generating';
+  // Use emailContent if available, otherwise fall back to email object
+  const hasEmail = emailContent.trim() || email;
+  const isDisabled = !hasEmail || !intent.trim() || !openaiApiKey || status === 'generating';
 
   const handleGenerate = async () => {
     if (isDisabled) return;
@@ -26,8 +29,11 @@ export default function GenerateButton() {
       reset();
       setStatus('generating');
 
+      // Prefer emailContent over email object
+      const emailData = emailContent.trim() ? emailContent : email!;
+
       await generateReply(
-        email!,
+        emailData,
         intent,
         openaiApiKey,
         (chunk) => {

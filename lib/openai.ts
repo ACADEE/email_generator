@@ -1,7 +1,7 @@
 import { Email } from '@/types';
 
 export const generateReply = async (
-  email: Email,
+  emailOrContent: Email | string,
   intent: string,
   apiKey: string,
   onChunk: (chunk: string) => void,
@@ -9,12 +9,17 @@ export const generateReply = async (
 ): Promise<string> => {
   const startTime = Date.now();
 
+  // Determine if we have an email object or email content string
+  const body = typeof emailOrContent === 'string'
+    ? { emailContent: emailOrContent, intent, apiKey }
+    : { email: emailOrContent, intent, apiKey };
+
   const response = await fetch('/api/generate', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
     },
-    body: JSON.stringify({ email, intent, apiKey }),
+    body: JSON.stringify(body),
   });
 
   if (!response.ok) {

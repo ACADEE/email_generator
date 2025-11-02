@@ -3,6 +3,7 @@ import { Email, AppStatus, GenStats } from '@/types';
 
 interface AppState {
   email: Email | null;
+  emailContent: string;
   intent: string;
   aiResponse: string;
   status: AppStatus;
@@ -11,6 +12,7 @@ interface AppState {
   openaiApiKey: string;
 
   setEmail: (email: Email) => void;
+  setEmailContent: (content: string) => void;
   setIntent: (intent: string) => void;
   setAiResponse: (response: string) => void;
   appendAiResponse: (chunk: string) => void;
@@ -23,6 +25,7 @@ interface AppState {
 
 export const useAppStore = create<AppState>((set) => ({
   email: null,
+  emailContent: '',
   intent: '',
   aiResponse: '',
   status: 'idle',
@@ -31,6 +34,7 @@ export const useAppStore = create<AppState>((set) => ({
   openaiApiKey: '',
 
   setEmail: (email) => set({ email }),
+  setEmailContent: (content) => set({ emailContent: content }),
   setIntent: (intent) => set({ intent }),
   setAiResponse: (response) => set({ aiResponse: response }),
   appendAiResponse: (chunk) => set((state) => ({ aiResponse: state.aiResponse + chunk })),

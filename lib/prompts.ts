@@ -23,6 +23,15 @@ ${emailBody}
 ${intent}`;
 };
 
+// New simplified version using just email content
+export const buildUserContentSimple = (emailContent: string, intent: string): string => {
+  return `[EMAIL_RECU]
+${emailContent}
+
+[INTENTION_DE_REPONSE]
+${intent}`;
+};
+
 // Simple HTML to text conversion
 function htmlToText(html: string): string {
   return html

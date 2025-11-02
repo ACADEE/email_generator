@@ -1,8 +1,7 @@
 'use client';
 
-import { useEffect } from 'react';
-import { useAppStore } from '@/store/useAppStore';
-import EmailViewer from '@/components/EmailViewer';
+import { useState } from 'react';
+import EmailContentInput from '@/components/EmailContentInput';
 import IntentInput from '@/components/IntentInput';
 import GenerateButton from '@/components/GenerateButton';
 import AiResponsePanel from '@/components/AiResponsePanel';
@@ -10,100 +9,79 @@ import ErrorToast from '@/components/ErrorToast';
 import GuardrailNotice from '@/components/GuardrailNotice';
 import ApiKeyInput from '@/components/ApiKeyInput';
 
-// Exemple d'email pour la démo
-const SAMPLE_EMAIL = {
-  id: '1',
-  subject: 'Demande de renseignements sur votre offre de services',
-  from: {
-    name: 'Marie Dubois',
-    email: 'marie.dubois@example.com',
-  },
-  receivedAt: new Date().toISOString(),
-  bodyText: `Bonjour,
-
-Je me permets de vous contacter suite à ma visite de votre site web. Je suis très intéressée par vos services de consulting en transformation digitale.
-
-Pourriez-vous m'envoyer plus d'informations sur :
-- Les différentes formules proposées
-- Les tarifs applicables
-- Les délais de mise en œuvre
-
-Je souhaiterais également savoir s'il serait possible d'organiser une réunion de présentation au cours des deux prochaines semaines.
-
-Je reste à votre disposition pour tout complément d'information.
-
-Cordialement,
-Marie Dubois
-Directrice des Opérations
-TechCorp Industries`,
-};
-
 export default function Home() {
-  const { email, setEmail } = useAppStore();
-
-  useEffect(() => {
-    // Charger l'email d'exemple au démarrage
-    if (!email) {
-      setEmail(SAMPLE_EMAIL);
-    }
-  }, [email, setEmail]);
-
-  if (!email) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
-      </div>
-    );
-  }
+  const [showApiKey, setShowApiKey] = useState(false);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100">
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50">
       {/* Header */}
-      <header className="bg-white border-b border-gray-200 shadow-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <header className="bg-white border-b border-gray-200 shadow-sm sticky top-0 z-10">
+        <div className="max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-2xl font-bold text-gray-900">
-                Générateur de réponses email IA
+              <h1 className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                Générateur de Réponses Email IA
               </h1>
-              <p className="text-sm text-gray-500 mt-1">
-                Powered by OpenAI GPT-4o & Whisper
+              <p className="text-xs sm:text-sm text-gray-500 mt-1">
+                Powered by OpenAI GPT-4o
               </p>
             </div>
-            <div className="flex items-center gap-2 text-xs text-gray-500">
-              <kbd className="px-2 py-1 bg-gray-100 rounded border border-gray-300">
-                Ctrl
-              </kbd>
-              <span>+</span>
-              <kbd className="px-2 py-1 bg-gray-100 rounded border border-gray-300">
-                Enter
-              </kbd>
-              <span>pour générer</span>
+            <div className="flex items-center gap-2 sm:gap-3">
+              <button
+                onClick={() => setShowApiKey(!showApiKey)}
+                className="text-xs sm:text-sm px-3 py-1.5 bg-gray-100 hover:bg-gray-200 rounded-lg transition-colors flex items-center gap-1"
+              >
+                API Key
+              </button>
+              <div className="hidden sm:flex items-center gap-2 text-xs text-gray-500">
+                <kbd className="px-2 py-1 bg-gray-100 rounded border border-gray-300">
+                  Ctrl
+                </kbd>
+                <span>+</span>
+                <kbd className="px-2 py-1 bg-gray-100 rounded border border-gray-300">
+                  Enter
+                </kbd>
+              </div>
             </div>
           </div>
+
+          {/* Collapsible API Key Input */}
+          {showApiKey && (
+            <div className="mt-4 animate-fadeIn">
+              <ApiKeyInput />
+            </div>
+          )}
         </div>
       </header>
 
-      {/* Main Content */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 h-[calc(100vh-180px)]">
-          {/* Left Column - 60% */}
-          <div className="lg:col-span-3 flex flex-col gap-6">
-            {/* API Key Input */}
-            <ApiKeyInput />
+      {/* Main Content - 50/50 Layout */}
+      <main className="max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
 
-            {/* Email Viewer */}
-            <div className="flex-1 overflow-hidden">
-              <EmailViewer email={email} />
+          {/* LEFT COLUMN - INPUT (50%) */}
+          <div className="flex flex-col gap-6">
+            {/* Section Header */}
+            <div className="flex items-center gap-2">
+              <div className="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 font-bold">
+                1
+              </div>
+              <h2 className="text-lg font-semibold text-gray-900">
+                Saisissez votre email et intention
+              </h2>
             </div>
 
-            {/* Intent Input */}
-            <div className="bg-white rounded-lg border border-gray-200 p-6">
+            {/* Email Content Input Card */}
+            <div className="bg-white rounded-xl shadow-md border border-gray-200 p-6 flex-1">
+              <EmailContentInput />
+            </div>
+
+            {/* Intent Input Card */}
+            <div className="bg-white rounded-xl shadow-md border border-gray-200 p-6">
               <IntentInput />
             </div>
 
             {/* Generate Button */}
-            <div>
+            <div className="sticky bottom-4 z-10">
               <GenerateButton />
             </div>
 
@@ -111,9 +89,22 @@ export default function Home() {
             <GuardrailNotice />
           </div>
 
-          {/* Right Column - 40% */}
-          <div className="lg:col-span-2 flex flex-col">
-            <AiResponsePanel />
+          {/* RIGHT COLUMN - OUTPUT (50%) */}
+          <div className="flex flex-col gap-6 lg:sticky lg:top-24 lg:h-[calc(100vh-8rem)]">
+            {/* Section Header */}
+            <div className="flex items-center gap-2">
+              <div className="w-8 h-8 rounded-full bg-purple-100 flex items-center justify-center text-purple-600 font-bold">
+                2
+              </div>
+              <h2 className="text-lg font-semibold text-gray-900">
+                Réponse générée par l&apos;IA
+              </h2>
+            </div>
+
+            {/* AI Response Panel */}
+            <div className="flex-1 min-h-[400px] lg:min-h-0">
+              <AiResponsePanel />
+            </div>
           </div>
         </div>
       </main>
